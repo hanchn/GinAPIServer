@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ .title }}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>User List (SSR with Gin)</h1>
+
+        <div class="user-list">
+            <ul>
+                {{ range .users }}
+                <li>
+                    <strong>{{ .Name }}</strong> - {{ .Email }}
+                </li>
+                {{ else }}
+                <li>No users found.</li>
+                {{ end }}
+            </ul>
+        </div>
+
+        <div class="add-user">
+            <h2>Add User</h2>
+            <form action="/users" method="POST">
+                <input type="text" name="name" placeholder="Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <button type="submit">Add</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
